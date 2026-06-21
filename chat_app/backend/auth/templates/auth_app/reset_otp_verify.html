@@ -1,0 +1,51 @@
+{% extends 'auth_app/base.html' %}
+{% load static %}
+
+{% block title %}Reset OTP — AuthApp{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="logo-icon" style="background:#f59e0b">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+      </div>
+      <h1>Enter OTP</h1>
+      <p>We sent a 6-digit code to your email</p>
+    </div>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for msg in messages %}<li class="message {{ msg.tags }}">{{ msg }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group" style="text-align:center">
+        <label for="{{ form.otp.id_for_label }}">6-digit OTP</label>
+        {{ form.otp }}
+        {% if form.otp.errors %}<ul class="errorlist">{% for e in form.otp.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="otp-timer">
+        Code expires in <span id="otp-countdown" data-minutes="10">10:00</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:1.25rem">Verify OTP</button>
+    </form>
+
+    <form method="post" action="{% url 'resend_otp' %}" id="resend-form" style="margin-top:.75rem">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline btn-sm" style="width:100%">Resend OTP</button>
+    </form>
+
+    <div class="auth-links"><a href="{% url 'forgot_password' %}">← Back</a></div>
+
+  </div>
+</div>
+{% endblock %}

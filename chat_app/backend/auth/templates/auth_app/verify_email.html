@@ -1,0 +1,56 @@
+{% extends 'auth_app/base.html' %}
+{% load static %}
+
+{% block title %}Verify Email — AuthApp{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="logo-icon" style="background:#22c55e">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <h1>Check Your Email</h1>
+      <p>We sent a 6-digit OTP to your inbox</p>
+    </div>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for msg in messages %}<li class="message {{ msg.tags }}">{{ msg }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group" style="text-align:center">
+        <label for="{{ form.otp.id_for_label }}">Enter OTP</label>
+        {{ form.otp }}
+        {% if form.otp.errors %}<ul class="errorlist">{% for e in form.otp.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="otp-timer">
+        Code expires in <span id="otp-countdown" data-minutes="10">10:00</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:1.25rem">Verify Email</button>
+    </form>
+
+    <!-- Resend OTP -->
+    <form method="post" action="{% url 'resend_otp' %}" id="resend-form" style="margin-top:.75rem">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline btn-sm" style="width:100%">
+        Resend OTP
+      </button>
+    </form>
+
+    <div class="auth-links" style="margin-top:1rem">
+      <a href="{% url 'signup' %}">← Back to Sign Up</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
